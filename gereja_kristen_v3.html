@@ -1,0 +1,747 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Crimson+Pro:wght@300;400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#B8965A;--gold-light:#D4AF72;--gold-pale:#F5EDD8;
+  --cream:#FAF7F2;--cream-dark:#F0EAE0;
+  --brown-dark:#2C1A0E;--brown-mid:#5C3D1E;
+  --text-body:#3A2A1A;--text-muted:#7A6A58;--white:#FFFFFF;
+}
+body{font-family:'Crimson Pro',serif;background:var(--cream);color:var(--text-body);overflow-x:hidden;}
+
+/* NAV */
+nav{
+  background:var(--brown-dark);padding:0 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:60px;border-bottom:1px solid var(--gold);
+  position:sticky;top:0;z-index:100;
+}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--gold-light);letter-spacing:0.04em;white-space:nowrap;}
+.nav-links{display:flex;gap:0;flex:1;justify-content:center;}
+.nav-links button{
+  background:none;border:none;color:#C8B89A;font-family:'Crimson Pro',serif;
+  font-size:13px;padding:0 11px;height:60px;cursor:pointer;
+  letter-spacing:0.06em;text-transform:uppercase;transition:all 0.2s;white-space:nowrap;
+}
+.nav-links button:hover,.nav-links button.active{color:var(--gold-light);background:rgba(184,150,90,0.12);}
+.nav-right{display:flex;align-items:center;gap:10px;white-space:nowrap;}
+.role-badge{font-size:11px;padding:3px 10px;letter-spacing:0.1em;text-transform:uppercase;border:1px solid;font-family:'Crimson Pro',serif;}
+.badge-admin{color:#D4AF72;border-color:rgba(212,175,114,0.5);background:rgba(212,175,114,0.1);}
+.btn-admin-login{
+  background:none;border:1px solid rgba(184,150,90,0.5);color:var(--gold-light);
+  font-family:'Crimson Pro',serif;font-size:12px;padding:5px 14px;cursor:pointer;
+  letter-spacing:0.08em;text-transform:uppercase;transition:all 0.2s;
+}
+.btn-admin-login:hover{background:rgba(184,150,90,0.15);border-color:var(--gold);}
+.btn-logout{
+  background:none;border:1px solid rgba(184,150,90,0.3);color:#C8B89A;
+  font-family:'Crimson Pro',serif;font-size:12px;padding:5px 12px;cursor:pointer;
+  letter-spacing:0.06em;text-transform:uppercase;transition:all 0.2s;
+}
+.btn-logout:hover{border-color:var(--gold);color:var(--gold);}
+
+/* MODAL OVERLAY */
+.modal-overlay{
+  min-height:500px;background:rgba(20,10,4,0.82);
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem;position:relative;z-index:200;
+}
+.modal-box{
+  background:var(--cream);width:100%;max-width:380px;
+  border-top:3px solid var(--gold);padding:2.25rem 2rem;
+}
+.modal-cross{font-size:28px;color:var(--gold);text-align:center;margin-bottom:0.5rem;}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500;text-align:center;color:var(--brown-dark);margin-bottom:0.25rem;}
+.modal-sub{font-size:13px;color:var(--text-muted);text-align:center;margin-bottom:1.75rem;letter-spacing:0.05em;}
+.field-label{font-size:11px;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:5px;display:block;}
+.modal-box input[type=text],.modal-box input[type=password]{
+  width:100%;background:var(--cream-dark);border:0.5px solid rgba(184,150,90,0.4);
+  padding:10px 13px;font-family:'Crimson Pro',serif;font-size:16px;color:var(--text-body);
+  margin-bottom:1rem;outline:none;transition:border-color 0.2s;
+}
+.modal-box input:focus{border-color:var(--gold);}
+.btn-login{
+  width:100%;background:var(--gold);border:none;color:var(--brown-dark);
+  padding:11px;font-family:'Crimson Pro',serif;font-size:15px;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;
+}
+.btn-login:hover{background:var(--gold-light);}
+.login-error{font-size:13px;color:#C05050;margin-bottom:10px;display:none;}
+.login-hint{font-size:12px;color:var(--text-muted);text-align:center;margin-top:1rem;}
+.login-hint span{color:var(--gold);}
+.btn-cancel{
+  width:100%;background:transparent;border:none;color:var(--text-muted);
+  font-family:'Crimson Pro',serif;font-size:14px;padding:8px;cursor:pointer;
+  margin-top:6px;letter-spacing:0.05em;transition:color 0.2s;
+}
+.btn-cancel:hover{color:var(--text-body);}
+
+/* SECTIONS */
+.section{display:none;}.section.active{display:block;}
+
+/* HERO */
+.hero{
+  background:var(--brown-dark);min-height:88vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:3rem 2rem;
+}
+.hero-cross{font-size:44px;color:var(--gold);margin-bottom:1.2rem;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,6vw,66px);font-weight:500;color:var(--cream);line-height:1.1;letter-spacing:0.02em;}
+.hero-title em{color:var(--gold-light);font-style:italic;}
+.hero-sub{font-size:clamp(15px,2.5vw,20px);color:#C8B89A;margin-top:1.2rem;letter-spacing:0.08em;font-weight:300;}
+.hero-verse{margin-top:2rem;padding:1.25rem 1.75rem;border:1px solid rgba(184,150,90,0.4);max-width:460px;font-style:italic;font-size:16px;color:#D4C4A8;line-height:1.7;}
+.hero-verse cite{display:block;margin-top:0.5rem;font-style:normal;font-size:12px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;}
+.hero-cta{margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+.btn-gold{background:var(--gold);color:var(--brown-dark);border:none;padding:11px 26px;font-family:'Crimson Pro',serif;font-size:14px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;}
+.btn-gold:hover{background:var(--gold-light);}
+.btn-outline{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:11px 26px;font-family:'Crimson Pro',serif;font-size:14px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;}
+.btn-outline:hover{background:var(--gold);color:var(--brown-dark);}
+
+.divider{display:flex;align-items:center;gap:12px;margin:2.5rem auto 2rem;max-width:200px;}
+.divider::before,.divider::after{content:'';flex:1;height:0.5px;background:var(--gold);}
+.divider-icon{color:var(--gold);font-size:14px;}
+.section-label{font-size:12px;color:var(--gold);letter-spacing:0.2em;text-transform:uppercase;text-align:center;margin-bottom:0.4rem;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4vw,42px);font-weight:500;text-align:center;color:var(--brown-dark);line-height:1.2;margin-bottom:0.5rem;}
+.section-title em{color:var(--gold);font-style:italic;}
+
+/* PROFIL */
+.profil-section{padding:3.5rem 2rem;max-width:900px;margin:0 auto;}
+.profil-text{font-size:17px;line-height:1.9;color:var(--text-body);margin-bottom:1.5rem;text-align:justify;}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1.25rem;margin-top:2.5rem;}
+.stat-card{background:var(--brown-dark);padding:1.25rem 1rem;text-align:center;border-bottom:3px solid var(--gold);}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:var(--gold-light);}
+.stat-label{font-size:12px;color:#C8B89A;letter-spacing:0.1em;text-transform:uppercase;margin-top:4px;}
+
+/* JADWAL */
+.jadwal-section{background:var(--cream-dark);padding:3.5rem 2rem;}
+.jadwal-inner{max-width:780px;margin:0 auto;}
+.jadwal-grid{display:grid;gap:1rem;margin-top:2.25rem;}
+.jadwal-card{background:var(--white);display:flex;align-items:stretch;border:0.5px solid rgba(184,150,90,0.3);overflow:hidden;}
+.jadwal-day{background:var(--brown-dark);min-width:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem 0.5rem;}
+.day-name{font-size:10px;color:var(--gold);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:4px;}
+.day-time{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#F0E0C0;line-height:1.1;}
+.day-ampm{font-size:10px;color:#C8B89A;}
+.jadwal-info{padding:1rem 1.25rem;flex:1;}
+.jadwal-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:var(--brown-dark);margin-bottom:4px;}
+.jadwal-desc{font-size:14px;color:var(--text-muted);line-height:1.6;}
+.jadwal-badge{font-size:10px;color:var(--gold);border:1px solid rgba(184,150,90,0.4);padding:2px 7px;display:inline-block;margin-top:5px;letter-spacing:0.08em;text-transform:uppercase;}
+
+/* BERITA */
+.berita-section{padding:3.5rem 2rem;max-width:980px;margin:0 auto;}
+.berita-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.25rem;margin-top:2.25rem;}
+.berita-card{background:var(--white);border:0.5px solid rgba(184,150,90,0.25);overflow:hidden;transition:transform 0.2s;}
+.berita-card:hover{transform:translateY(-3px);}
+.berita-thumb{height:120px;display:flex;align-items:center;justify-content:center;font-size:28px;}
+.berita-body{padding:1.1rem;}
+.berita-tag{font-size:10px;color:var(--gold);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:5px;}
+.berita-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500;color:var(--brown-dark);line-height:1.3;margin-bottom:6px;}
+.berita-excerpt{font-size:14px;color:var(--text-muted);line-height:1.6;}
+.berita-date{font-size:12px;color:#B0A090;margin-top:8px;}
+
+/* GALERI */
+.galeri-section{background:var(--brown-dark);padding:3.5rem 2rem;}
+.galeri-inner{max-width:940px;margin:0 auto;}
+.galeri-section .section-title{color:var(--cream);}
+.galeri-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:150px 150px;gap:7px;margin-top:2rem;}
+.galeri-item{background:#3D2410;display:flex;align-items:center;justify-content:center;font-size:26px;border:1px solid rgba(184,150,90,0.2);position:relative;overflow:hidden;cursor:pointer;transition:transform 0.2s;}
+.galeri-item:hover{transform:scale(1.02);z-index:2;}
+.galeri-item:first-child{grid-column:span 2;grid-row:span 2;font-size:44px;}
+.galeri-label{position:absolute;bottom:0;left:0;right:0;padding:7px 10px;background:rgba(44,26,14,0.88);font-size:12px;color:#D4C4A8;letter-spacing:0.04em;transform:translateY(100%);transition:transform 0.2s;}
+.galeri-item:hover .galeri-label{transform:translateY(0);}
+
+/* RENUNGAN */
+.renungan-section{padding:3.5rem 2rem;max-width:860px;margin:0 auto;}
+.renungan-today{background:var(--brown-dark);padding:2.25rem;margin-bottom:2rem;border-left:4px solid var(--gold);}
+.renungan-date-badge{font-size:11px;color:var(--gold);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.75rem;}
+.renungan-today-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500;color:var(--cream);margin-bottom:0.25rem;}
+.renungan-ayat{font-size:14px;color:var(--gold-light);margin-bottom:1.25rem;letter-spacing:0.05em;}
+.renungan-body{font-size:17px;color:#D4C4A8;line-height:1.9;}
+.renungan-refleksi{margin-top:1.5rem;padding-top:1.25rem;border-top:0.5px solid rgba(184,150,90,0.3);}
+.refleksi-label{font-size:11px;color:var(--gold);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem;}
+.refleksi-text{font-size:16px;color:#C8B89A;font-style:italic;line-height:1.8;}
+.renungan-list-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:var(--brown-dark);margin-bottom:1rem;}
+.renungan-list{display:grid;gap:0.85rem;}
+.renungan-card{background:var(--white);border:0.5px solid rgba(184,150,90,0.25);display:flex;align-items:stretch;cursor:pointer;transition:transform 0.15s;}
+.renungan-card:hover{transform:translateX(4px);border-color:rgba(184,150,90,0.6);}
+.renungan-card-accent{width:4px;background:var(--gold);flex-shrink:0;}
+.renungan-card-body{padding:1rem 1.25rem;flex:1;}
+.renungan-card-date{font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;}
+.renungan-card-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500;color:var(--brown-dark);margin-bottom:3px;}
+.renungan-card-verse{font-size:13px;color:var(--text-muted);}
+
+/* KONTAK */
+.kontak-section{padding:3.5rem 2rem;max-width:860px;margin:0 auto;}
+.kontak-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:2.25rem;}
+.kontak-subtitle{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;color:var(--brown-dark);margin-bottom:1.25rem;}
+.kontak-row{display:flex;gap:11px;margin-bottom:1.1rem;align-items:flex-start;}
+.kontak-icon{width:34px;height:34px;background:var(--gold-pale);border:0.5px solid rgba(184,150,90,0.4);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.kontak-detail-label{font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;}
+.kontak-detail-val{font-size:15px;color:var(--text-body);margin-top:2px;line-height:1.5;}
+.kontak-form input,.kontak-form textarea{width:100%;background:var(--cream-dark);border:0.5px solid rgba(184,150,90,0.35);padding:9px 13px;font-family:'Crimson Pro',serif;font-size:16px;color:var(--text-body);margin-bottom:10px;outline:none;transition:border-color 0.2s;}
+.kontak-form input:focus,.kontak-form textarea:focus{border-color:var(--gold);}
+.kontak-form textarea{height:90px;resize:vertical;}
+.form-label{font-size:11px;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;display:block;}
+
+/* ADMIN PANEL */
+.admin-panel{padding:3rem 2rem;max-width:900px;margin:0 auto;}
+.admin-tabs{display:flex;gap:0;border-bottom:1px solid rgba(184,150,90,0.3);margin-bottom:2rem;flex-wrap:wrap;}
+.admin-tab{padding:10px 18px;background:none;border:none;border-bottom:2px solid transparent;font-family:'Crimson Pro',serif;font-size:14px;color:var(--text-muted);cursor:pointer;letter-spacing:0.05em;transition:all 0.2s;margin-bottom:-1px;}
+.admin-tab.active{color:var(--brown-dark);border-bottom-color:var(--gold);}
+.admin-tab:hover{color:var(--brown-dark);}
+.admin-content{display:none;}.admin-content.active{display:block;}
+.admin-section-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:var(--brown-dark);margin-bottom:1.5rem;}
+.field-group{margin-bottom:1.1rem;}
+.field-group label{font-size:11px;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:5px;}
+.field-group input,.field-group textarea,.field-group select{width:100%;background:var(--cream-dark);border:0.5px solid rgba(184,150,90,0.35);padding:9px 13px;font-family:'Crimson Pro',serif;font-size:15px;color:var(--text-body);outline:none;transition:border-color 0.2s;}
+.field-group input:focus,.field-group textarea:focus,.field-group select:focus{border-color:var(--gold);}
+.field-group textarea{min-height:90px;resize:vertical;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.admin-actions{display:flex;gap:1rem;margin-top:1.25rem;}
+.btn-save{background:var(--gold);color:var(--brown-dark);border:none;padding:10px 22px;font-family:'Crimson Pro',serif;font-size:14px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;}
+.btn-save:hover{background:var(--gold-light);}
+.btn-danger{background:transparent;color:#C05050;border:1px solid rgba(192,80,80,0.4);padding:10px 22px;font-family:'Crimson Pro',serif;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;}
+.admin-list-item{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--white);border:0.5px solid rgba(184,150,90,0.25);margin-bottom:8px;gap:1rem;}
+.admin-item-title{font-size:15px;font-weight:500;color:var(--brown-dark);}
+.admin-item-meta{font-size:12px;color:var(--text-muted);margin-top:2px;}
+.admin-item-actions{display:flex;gap:8px;flex-shrink:0;}
+.btn-edit{background:transparent;border:1px solid rgba(184,150,90,0.4);color:var(--gold);padding:5px 12px;font-family:'Crimson Pro',serif;font-size:12px;cursor:pointer;letter-spacing:0.06em;text-transform:uppercase;transition:all 0.2s;}
+.btn-edit:hover{background:var(--gold-pale);}
+.btn-del{background:transparent;border:1px solid rgba(192,80,80,0.3);color:#C05050;padding:5px 12px;font-family:'Crimson Pro',serif;font-size:12px;cursor:pointer;letter-spacing:0.06em;text-transform:uppercase;}
+.toast{background:rgba(15,110,86,0.12);border:1px solid rgba(15,110,86,0.3);color:#0F6E56;padding:10px 16px;font-size:14px;margin-bottom:1.25rem;display:none;letter-spacing:0.04em;}
+.toast.show{display:block;}
+.empty-state{text-align:center;padding:2rem;color:var(--text-muted);font-size:15px;font-style:italic;border:0.5px dashed rgba(184,150,90,0.3);}
+
+footer{background:var(--brown-dark);border-top:1px solid rgba(184,150,90,0.3);padding:2rem;text-align:center;}
+.footer-cross{font-size:22px;color:var(--gold);margin-bottom:0.5rem;}
+.footer-name{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--cream);font-weight:500;}
+.footer-copy{font-size:12px;color:#7A6A58;margin-top:0.75rem;letter-spacing:0.04em;}
+
+@media(max-width:640px){
+  .nav-links button{font-size:11px;padding:0 6px;}
+  .kontak-grid,.field-row{grid-template-columns:1fr;}
+  .galeri-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:auto;}
+  .galeri-item:first-child{grid-column:span 2;}
+}
+</style>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-brand">✝ Gereja Kristen</div>
+  <div class="nav-links" id="nav-links">
+    <button class="active" onclick="showSection('beranda')">Beranda</button>
+    <button onclick="showSection('profil')">Profil</button>
+    <button onclick="showSection('jadwal')">Jadwal</button>
+    <button onclick="showSection('berita')">Berita</button>
+    <button onclick="showSection('galeri')">Galeri</button>
+    <button onclick="showSection('renungan')">Renungan</button>
+    <button onclick="showSection('kontak')">Kontak</button>
+  </div>
+  <div class="nav-right" id="nav-right">
+    <button class="btn-admin-login" onclick="showLoginModal()">Admin Login</button>
+  </div>
+</nav>
+
+<!-- LOGIN MODAL (ditampilkan sebagai section khusus, bukan fixed) -->
+<div class="section" id="sec-login-modal">
+  <div class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-cross">✝</div>
+      <div class="modal-title">Masuk sebagai Admin</div>
+      <div class="modal-sub">Hanya untuk pengelola gereja</div>
+      <div class="login-error" id="login-error">Username atau password salah.</div>
+      <label class="field-label">Username</label>
+      <input type="text" id="login-user" placeholder="admin" />
+      <label class="field-label">Password</label>
+      <input type="password" id="login-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()" />
+      <button class="btn-login" onclick="doLogin()">Masuk</button>
+      <button class="btn-cancel" onclick="cancelLogin()">Batal — kembali ke website</button>
+      <div class="login-hint">Demo: <span>admin</span> / <span>admin123</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- BERANDA -->
+<div class="section active" id="sec-beranda">
+  <div class="hero">
+    <div class="hero-cross">✝</div>
+    <h1 class="hero-title">Selamat Datang di<br><em>Gereja Kristen</em></h1>
+    <p class="hero-sub">Bertumbuh Bersama dalam Iman, Kasih, dan Harapan</p>
+    <div class="hero-verse">
+      "Sebab di mana dua atau tiga orang berkumpul dalam nama-Ku, di situ Aku ada di tengah-tengah mereka."
+      <cite>Matius 18:20</cite>
+    </div>
+    <div class="hero-cta">
+      <button class="btn-gold" onclick="showSection('jadwal')">Jadwal Ibadah</button>
+      <button class="btn-outline" onclick="showSection('renungan')">Renungan Harian</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROFIL -->
+<div class="section" id="sec-profil">
+  <div class="profil-section">
+    <p class="section-label">Tentang Kami</p>
+    <h2 class="section-title">Profil &amp; <em>Sejarah Gereja</em></h2>
+    <div class="divider"><span class="divider-icon">✦</span></div>
+    <p class="profil-text" id="profil-konten">Gereja Kristen berdiri sebagai komunitas iman yang penuh kasih, didirikan dengan visi untuk membawa kabar baik Injil kepada setiap jiwa. Sejak pertama kali berdiri, gereja ini telah menjadi rumah rohani bagi ratusan jemaat yang bertumbuh bersama dalam doa, pujian, dan pelayanan.</p>
+    <p class="profil-text">Kami percaya bahwa setiap orang dipanggil untuk mengenal Tuhan secara pribadi dan hidup dalam terang firman-Nya. Dengan kasih sebagai landasan, kami melayani tanpa memandang latar belakang.</p>
+    <p class="profil-text" id="profil-visi-misi"><strong>Visi:</strong> Menjadi gereja yang hidup, relevan, dan berdampak bagi masyarakat melalui kasih Kristus.<br><strong>Misi:</strong> Memberitakan Injil, mendisiplinkan jemaat, dan melayani sesama tanpa terkecuali.</p>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">25+</div><div class="stat-label">Tahun Berdiri</div></div>
+      <div class="stat-card"><div class="stat-num">500+</div><div class="stat-label">Jemaat Aktif</div></div>
+      <div class="stat-card"><div class="stat-num">12</div><div class="stat-label">Pelayan Gereja</div></div>
+      <div class="stat-card"><div class="stat-num">8</div><div class="stat-label">Komsel / KTB</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- JADWAL -->
+<div class="section" id="sec-jadwal">
+  <div class="jadwal-section">
+    <div class="jadwal-inner">
+      <p class="section-label">Bergabunglah Bersama Kami</p>
+      <h2 class="section-title">Jadwal <em>Ibadah</em></h2>
+      <div class="divider"><span class="divider-icon">✦</span></div>
+      <div class="jadwal-grid" id="jadwal-list">
+        <div class="jadwal-card"><div class="jadwal-day"><div class="day-name">Minggu</div><div class="day-time">07.00</div><div class="day-ampm">WIB</div></div><div class="jadwal-info"><div class="jadwal-name">Ibadah Raya I</div><div class="jadwal-desc">Ibadah umum pagi hari untuk seluruh jemaat.</div><span class="jadwal-badge">Auditorium Utama</span></div></div>
+        <div class="jadwal-card"><div class="jadwal-day"><div class="day-name">Minggu</div><div class="day-time">10.00</div><div class="day-ampm">WIB</div></div><div class="jadwal-info"><div class="jadwal-name">Ibadah Raya II</div><div class="jadwal-desc">Ibadah utama dengan pelayanan anak &amp; remaja.</div><span class="jadwal-badge">Auditorium Utama</span></div></div>
+        <div class="jadwal-card"><div class="jadwal-day"><div class="day-name">Rabu</div><div class="day-time">19.00</div><div class="day-ampm">WIB</div></div><div class="jadwal-info"><div class="jadwal-name">Ibadah Pemuda</div><div class="jadwal-desc">Persekutuan pemuda dengan pujian dan diskusi kelompok.</div><span class="jadwal-badge">Gedung Serba Guna</span></div></div>
+        <div class="jadwal-card"><div class="jadwal-day"><div class="day-name">Jumat</div><div class="day-time">19.30</div><div class="day-ampm">WIB</div></div><div class="jadwal-info"><div class="jadwal-name">Doa &amp; Pujian</div><div class="jadwal-desc">Malam doa dan penyembahan bersama jemaat.</div><span class="jadwal-badge">Ruang Doa</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BERITA -->
+<div class="section" id="sec-berita">
+  <div class="berita-section">
+    <p class="section-label">Kabar Terbaru</p>
+    <h2 class="section-title">Berita &amp; <em>Pengumuman</em></h2>
+    <div class="divider"><span class="divider-icon">✦</span></div>
+    <div class="berita-grid" id="berita-list">
+      <div class="berita-card"><div class="berita-thumb" style="background:linear-gradient(135deg,#2C1A0E,#5C3D1E);">✝</div><div class="berita-body"><div class="berita-tag">Pengumuman</div><div class="berita-title">Kebaktian Natal 2024</div><div class="berita-excerpt">Bergabunglah dalam malam perayaan Natal yang penuh sukacita dan penyembahan.</div><div class="berita-date">20 Des 2024</div></div></div>
+      <div class="berita-card"><div class="berita-thumb" style="background:linear-gradient(135deg,#3D2410,#6B4C2A);">🙏</div><div class="berita-body"><div class="berita-tag">Pelayanan</div><div class="berita-title">Bakti Sosial — Kasih dalam Tindakan</div><div class="berita-excerpt">Gereja mengadakan bakti sosial pembagian sembako dan pelayanan kesehatan gratis.</div><div class="berita-date">10 Des 2024</div></div></div>
+      <div class="berita-card"><div class="berita-thumb" style="background:linear-gradient(135deg,#1E3A1E,#2C5A2C);">📖</div><div class="berita-body"><div class="berita-tag">Pembinaan</div><div class="berita-title">Kelas Baptis Gelombang Baru</div><div class="berita-excerpt">Kelas persiapan baptis air untuk calon jemaat baru dimulai Januari 2025.</div><div class="berita-date">1 Des 2024</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- GALERI -->
+<div class="section" id="sec-galeri">
+  <div class="galeri-section">
+    <div class="galeri-inner">
+      <p class="section-label">Momen Bersama</p>
+      <h2 class="section-title" style="color:var(--cream);">Galeri <em>Foto</em></h2>
+      <div class="divider" style="margin:1.5rem auto;"><span class="divider-icon" style="color:var(--gold);">✦</span></div>
+      <div class="galeri-grid">
+        <div class="galeri-item" style="background:linear-gradient(135deg,#2C1A0E,#5C3D1E);"><span style="font-size:44px;">⛪</span><div class="galeri-label">Gedung Gereja Utama</div></div>
+        <div class="galeri-item" style="background:#3D2410;"><span style="font-size:26px;">🎼</span><div class="galeri-label">Tim Pujian</div></div>
+        <div class="galeri-item" style="background:#2A1E0E;"><span style="font-size:26px;">🙏</span><div class="galeri-label">Saat Doa Bersama</div></div>
+        <div class="galeri-item" style="background:#1E2A1A;"><span style="font-size:26px;">📖</span><div class="galeri-label">Pelayanan Anak</div></div>
+        <div class="galeri-item" style="background:#2A1A2A;"><span style="font-size:26px;">✝</span><div class="galeri-label">Baptisan Kudus</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RENUNGAN -->
+<div class="section" id="sec-renungan">
+  <div class="renungan-section">
+    <p class="section-label">Firman Tuhan Hari Ini</p>
+    <h2 class="section-title">Renungan <em>Harian</em></h2>
+    <div class="divider"><span class="divider-icon">✦</span></div>
+    <div id="renungan-today-box"></div>
+    <div class="renungan-list-title">Renungan Sebelumnya</div>
+    <div class="renungan-list" id="renungan-archive"></div>
+  </div>
+</div>
+
+<!-- KONTAK -->
+<div class="section" id="sec-kontak">
+  <div class="kontak-section">
+    <p class="section-label">Hubungi Kami</p>
+    <h2 class="section-title">Kontak &amp; <em>Lokasi</em></h2>
+    <div class="divider"><span class="divider-icon">✦</span></div>
+    <div class="kontak-grid">
+      <div>
+        <div class="kontak-subtitle">Temukan Kami</div>
+        <div class="kontak-row"><div class="kontak-icon" style="font-size:14px;">📍</div><div><div class="kontak-detail-label">Alamat</div><div class="kontak-detail-val">Jl. Gereja No. 1, Medan<br>Sumatera Utara</div></div></div>
+        <div class="kontak-row"><div class="kontak-icon" style="font-size:14px;">📞</div><div><div class="kontak-detail-label">Telepon</div><div class="kontak-detail-val">+62 61 1234 5678</div></div></div>
+        <div class="kontak-row"><div class="kontak-icon" style="font-size:14px;">✉</div><div><div class="kontak-detail-label">Email</div><div class="kontak-detail-val">info@gerejakristen.org</div></div></div>
+        <div class="kontak-row"><div class="kontak-icon" style="font-size:14px;">🕐</div><div><div class="kontak-detail-label">Sekretariat</div><div class="kontak-detail-val">Sen–Jum, 08.00–17.00 WIB</div></div></div>
+      </div>
+      <div class="kontak-form">
+        <div class="kontak-subtitle">Kirim Pesan</div>
+        <label class="form-label">Nama</label>
+        <input type="text" placeholder="Nama Anda" />
+        <label class="form-label">Email</label>
+        <input type="email" placeholder="email@anda.com" />
+        <label class="form-label">Pesan</label>
+        <textarea placeholder="Tulis pesan atau pertanyaan Anda..."></textarea>
+        <button class="btn-gold" style="width:100%;" onclick="alert('Terima kasih! Pesan Anda telah terkirim. Tuhan memberkati!')">Kirim Pesan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="section" id="sec-admin">
+  <div class="admin-panel">
+    <p class="section-label">Panel Pengelola</p>
+    <h2 class="section-title">Admin <em>Dashboard</em></h2>
+    <div class="divider"><span class="divider-icon">✦</span></div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchAdminTab('r')">Renungan Harian</button>
+      <button class="admin-tab" onclick="switchAdminTab('b')">Berita &amp; Pengumuman</button>
+      <button class="admin-tab" onclick="switchAdminTab('j')">Jadwal Ibadah</button>
+      <button class="admin-tab" onclick="switchAdminTab('p')">Profil Gereja</button>
+    </div>
+
+    <!-- RENUNGAN MGR -->
+    <div class="admin-content active" id="admin-r">
+      <div class="toast" id="toast-r">Renungan berhasil disimpan!</div>
+      <div class="admin-section-title" id="r-form-title">Tambah Renungan Baru</div>
+      <div class="field-row">
+        <div class="field-group"><label>Tanggal</label><input type="date" id="r-tanggal" /></div>
+        <div class="field-group"><label>Referensi Ayat</label><input type="text" id="r-ayat" placeholder="mis. Yohanes 3:16" /></div>
+      </div>
+      <div class="field-group"><label>Judul Renungan</label><input type="text" id="r-judul" placeholder="Judul renungan hari ini..." /></div>
+      <div class="field-group"><label>Isi Renungan</label><textarea id="r-isi" style="min-height:120px;" placeholder="Tuliskan isi renungan..."></textarea></div>
+      <div class="field-group"><label>Pertanyaan Refleksi</label><textarea id="r-refleksi" placeholder="Pertanyaan untuk perenungan pribadi..."></textarea></div>
+      <input type="hidden" id="r-edit-id" value="" />
+      <div class="admin-actions">
+        <button class="btn-save" onclick="saveRenungan()">Simpan Renungan</button>
+        <button class="btn-danger" onclick="clearRenunganForm()">Batal</button>
+      </div>
+      <div style="margin-top:2rem;">
+        <div class="admin-section-title" style="font-size:17px;">Daftar Renungan</div>
+        <div id="admin-renungan-list"></div>
+      </div>
+    </div>
+
+    <!-- BERITA MGR -->
+    <div class="admin-content" id="admin-b">
+      <div class="toast" id="toast-b">Berita berhasil disimpan!</div>
+      <div class="admin-section-title">Tambah Berita / Pengumuman</div>
+      <div class="field-row">
+        <div class="field-group"><label>Kategori</label>
+          <select id="b-kat"><option>Pengumuman</option><option>Pelayanan</option><option>Pembinaan</option><option>Kegiatan</option></select>
+        </div>
+        <div class="field-group"><label>Tanggal</label><input type="date" id="b-tgl" /></div>
+      </div>
+      <div class="field-group"><label>Judul Berita</label><input type="text" id="b-judul" placeholder="Judul berita..." /></div>
+      <div class="field-group"><label>Ringkasan</label><textarea id="b-excerpt" placeholder="Ringkasan singkat berita..."></textarea></div>
+      <div class="admin-actions"><button class="btn-save" onclick="saveBerita()">Simpan Berita</button></div>
+      <div style="margin-top:2rem;">
+        <div class="admin-section-title" style="font-size:17px;">Daftar Berita</div>
+        <div id="admin-berita-list"></div>
+      </div>
+    </div>
+
+    <!-- JADWAL MGR -->
+    <div class="admin-content" id="admin-j">
+      <div class="toast" id="toast-j">Jadwal berhasil disimpan!</div>
+      <div class="admin-section-title">Tambah Jadwal Ibadah</div>
+      <div class="field-row">
+        <div class="field-group"><label>Hari</label>
+          <select id="j-hari"><option>Minggu</option><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option><option>Sabtu</option></select>
+        </div>
+        <div class="field-group"><label>Pukul (WIB)</label><input type="text" id="j-waktu" placeholder="mis. 08.00" /></div>
+      </div>
+      <div class="field-group"><label>Nama Ibadah</label><input type="text" id="j-nama" placeholder="mis. Ibadah Raya I" /></div>
+      <div class="field-group"><label>Deskripsi</label><textarea id="j-desc" placeholder="Deskripsi singkat..."></textarea></div>
+      <div class="field-group"><label>Lokasi / Gedung</label><input type="text" id="j-lokasi" placeholder="mis. Auditorium Utama" /></div>
+      <div class="admin-actions"><button class="btn-save" onclick="saveJadwal()">Simpan Jadwal</button></div>
+    </div>
+
+    <!-- PROFIL MGR -->
+    <div class="admin-content" id="admin-p">
+      <div class="toast" id="toast-p">Profil berhasil disimpan!</div>
+      <div class="admin-section-title">Edit Profil Gereja</div>
+      <div class="field-group"><label>Nama Gereja</label><input type="text" id="p-nama" value="Gereja Kristen" /></div>
+      <div class="field-group"><label>Deskripsi / Sejarah</label><textarea id="p-desc" style="min-height:120px;">Gereja Kristen berdiri sebagai komunitas iman yang penuh kasih, didirikan dengan visi untuk membawa kabar baik Injil kepada setiap jiwa. Sejak pertama kali berdiri, gereja ini telah menjadi rumah rohani bagi ratusan jemaat yang bertumbuh bersama dalam doa, pujian, dan pelayanan.</textarea></div>
+      <div class="field-group"><label>Visi</label><input type="text" id="p-visi" value="Menjadi gereja yang hidup, relevan, dan berdampak bagi masyarakat melalui kasih Kristus." /></div>
+      <div class="field-group"><label>Misi</label><input type="text" id="p-misi" value="Memberitakan Injil, mendisiplinkan jemaat, dan melayani sesama tanpa terkecuali." /></div>
+      <div class="admin-actions"><button class="btn-save" onclick="saveProfil()">Simpan Profil</button></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-cross">✝</div>
+  <div class="footer-name" id="footer-name">Gereja Kristen</div>
+  <div class="footer-copy">© 2024 Gereja Kristen. Semua hak dilindungi. Tuhan memberkati.</div>
+</footer>
+
+<script>
+let isAdmin = false;
+let prevSection = 'beranda';
+let nextId = 10;
+
+let renunganData = [
+  {id:1, tanggal:'2026-04-02', ayat:'Filipi 4:13', judul:'Kekuatan dalam Kristus', isi:'Rasul Paulus menulis dari penjara, namun hatinya penuh sukacita dan keyakinan. Ia mengatakan bahwa segala perkara dapat ia tanggung di dalam Dia yang memberi kekuatan. Ini bukan kesombongan, melainkan pengakuan iman bahwa kekuatan sejati hanya datang dari Tuhan. Dalam setiap kelemahan kita, kasih karunia-Nya selalu cukup.', refleksi:'Di area mana dalam hidupmu saat ini kamu membutuhkan kekuatan Tuhan? Bagaimana kamu bisa menyerahkan beban itu kepada-Nya hari ini?'},
+  {id:2, tanggal:'2026-04-01', ayat:'Yeremia 29:11', judul:'Rancangan Damai Sejahtera', isi:'Tuhan menyatakan rancangan-Nya bagi umat-Nya adalah rancangan damai sejahtera dan bukan kecelakaan. Ia ingin memberikan hari depan yang penuh harapan. Ketika kita merasa tersesat atau tidak tahu arah, firman ini mengingatkan bahwa Tuhan memegang kendali dan rencana-Nya selalu baik bagi kita.', refleksi:'Apakah ada situasi dalam hidupmu yang sulit kamu percayakan kepada Tuhan? Bagaimana janji Tuhan dalam Yeremia 29:11 memberikanmu pengharapan?'},
+  {id:3, tanggal:'2026-03-31', ayat:'Mazmur 23:1', judul:'Tuhan adalah Gembalaku', isi:'Daud memulai mazmurnya dengan pernyataan iman yang kuat: "Tuhan adalah gembalaku, takkan kekurangan aku." Di tengah lembah kekelaman sekalipun, ia tahu bahwa Tuhan menyertainya. Ini bukan kata-kata kosong, melainkan pengalaman nyata hidup bersama Allah yang selalu hadir dan memelihara.', refleksi:'Dalam hal apa kamu merasakan pemeliharaan Tuhan dalam hidupmu minggu ini? Ungkapkan rasa syukurmu kepada-Nya.'},
+];
+
+let beritaCustom = [];
+
+function formatTanggal(str) {
+  if (!str) return '';
+  const d = new Date(str);
+  return d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+}
+
+function renderRenunganPublic() {
+  const sorted = [...renunganData].sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
+  const today = sorted[0];
+  const archive = sorted.slice(1);
+  const box = document.getElementById('renungan-today-box');
+  if (!today) { box.innerHTML = '<div class="empty-state">Belum ada renungan tersedia.</div>'; return; }
+  box.innerHTML = `
+    <div class="renungan-today">
+      <div class="renungan-date-badge">${formatTanggal(today.tanggal)}</div>
+      <div class="renungan-today-title">${today.judul}</div>
+      <div class="renungan-ayat">${today.ayat}</div>
+      <div class="renungan-body">${today.isi}</div>
+      ${today.refleksi ? `<div class="renungan-refleksi"><div class="refleksi-label">Pertanyaan Refleksi</div><div class="refleksi-text">${today.refleksi}</div></div>` : ''}
+    </div>`;
+  const arc = document.getElementById('renungan-archive');
+  if (archive.length === 0) { arc.innerHTML = '<div class="empty-state" style="border:0.5px dashed rgba(184,150,90,0.3);padding:1.5rem;color:var(--text-muted);font-style:italic;text-align:center;">Belum ada renungan sebelumnya.</div>'; return; }
+  arc.innerHTML = archive.map(r=>`
+    <div class="renungan-card">
+      <div class="renungan-card-accent"></div>
+      <div class="renungan-card-body">
+        <div class="renungan-card-date">${formatTanggal(r.tanggal)}</div>
+        <div class="renungan-card-title">${r.judul}</div>
+        <div class="renungan-card-verse">${r.ayat}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderAdminRenunganList() {
+  const sorted = [...renunganData].sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
+  const el = document.getElementById('admin-renungan-list');
+  if (sorted.length===0){el.innerHTML='<div class="empty-state">Belum ada renungan. Tambahkan renungan baru di atas.</div>';return;}
+  el.innerHTML = sorted.map(r=>`
+    <div class="admin-list-item">
+      <div>
+        <div class="admin-item-title">${r.judul}</div>
+        <div class="admin-item-meta">${formatTanggal(r.tanggal)} &mdash; ${r.ayat}</div>
+      </div>
+      <div class="admin-item-actions">
+        <button class="btn-edit" onclick="editRenungan(${r.id})">Edit</button>
+        <button class="btn-del" onclick="deleteRenungan(${r.id})">Hapus</button>
+      </div>
+    </div>`).join('');
+}
+
+function saveRenungan() {
+  const tgl=document.getElementById('r-tanggal').value;
+  const ayat=document.getElementById('r-ayat').value.trim();
+  const judul=document.getElementById('r-judul').value.trim();
+  const isi=document.getElementById('r-isi').value.trim();
+  const ref=document.getElementById('r-refleksi').value.trim();
+  const editId=document.getElementById('r-edit-id').value;
+  if(!tgl||!judul||!isi){alert('Tanggal, judul, dan isi wajib diisi.');return;}
+  if(editId){
+    const idx=renunganData.findIndex(r=>r.id==editId);
+    if(idx>-1) renunganData[idx]={id:parseInt(editId),tanggal:tgl,ayat,judul,isi,refleksi:ref};
+    document.getElementById('r-edit-id').value='';
+    document.getElementById('r-form-title').textContent='Tambah Renungan Baru';
+  } else {
+    renunganData.push({id:nextId++,tanggal:tgl,ayat,judul,isi,refleksi:ref});
+  }
+  clearRenunganForm();
+  renderAdminRenunganList();
+  renderRenunganPublic();
+  showToast('toast-r');
+}
+
+function editRenungan(id){
+  const r=renunganData.find(x=>x.id===id);
+  if(!r)return;
+  document.getElementById('r-tanggal').value=r.tanggal;
+  document.getElementById('r-ayat').value=r.ayat;
+  document.getElementById('r-judul').value=r.judul;
+  document.getElementById('r-isi').value=r.isi;
+  document.getElementById('r-refleksi').value=r.refleksi||'';
+  document.getElementById('r-edit-id').value=r.id;
+  document.getElementById('r-form-title').textContent='Edit Renungan';
+  document.getElementById('admin-r').scrollIntoView({behavior:'smooth'});
+}
+
+function deleteRenungan(id){
+  if(!confirm('Yakin hapus renungan ini?'))return;
+  renunganData=renunganData.filter(r=>r.id!==id);
+  renderAdminRenunganList();
+  renderRenunganPublic();
+}
+
+function clearRenunganForm(){
+  ['r-tanggal','r-ayat','r-judul','r-isi','r-refleksi'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('r-edit-id').value='';
+  document.getElementById('r-form-title').textContent='Tambah Renungan Baru';
+}
+
+function saveBerita(){
+  const kat=document.getElementById('b-kat').value;
+  const tgl=document.getElementById('b-tgl').value;
+  const judul=document.getElementById('b-judul').value.trim();
+  const exc=document.getElementById('b-excerpt').value.trim();
+  if(!judul||!exc){alert('Judul dan ringkasan wajib diisi.');return;}
+  beritaCustom.unshift({id:nextId++,kategori:kat,tanggal:tgl,judul,excerpt:exc});
+  renderBerita();
+  renderAdminBeritaList();
+  ['b-judul','b-excerpt','b-tgl'].forEach(id=>document.getElementById(id).value='');
+  showToast('toast-b');
+}
+
+function renderBerita(){
+  const defaultBerita=[
+    {id:'d1',kategori:'Pengumuman',judul:'Kebaktian Natal 2024',excerpt:'Bergabunglah dalam malam perayaan Natal yang penuh sukacita dan penyembahan.',tanggal:'2024-12-20',icon:'✝',bg:'linear-gradient(135deg,#2C1A0E,#5C3D1E)'},
+    {id:'d2',kategori:'Pelayanan',judul:'Bakti Sosial — Kasih dalam Tindakan',excerpt:'Gereja mengadakan bakti sosial pembagian sembako dan pelayanan kesehatan gratis.',tanggal:'2024-12-10',icon:'🙏',bg:'linear-gradient(135deg,#3D2410,#6B4C2A)'},
+    {id:'d3',kategori:'Pembinaan',judul:'Kelas Baptis Gelombang Baru',excerpt:'Kelas persiapan baptis air untuk calon jemaat baru dimulai Januari 2025.',tanggal:'2024-12-01',icon:'📖',bg:'linear-gradient(135deg,#1E3A1E,#2C5A2C)'},
+  ];
+  const all=[...beritaCustom,...defaultBerita];
+  document.getElementById('berita-list').innerHTML=all.map(b=>`
+    <div class="berita-card">
+      <div class="berita-thumb" style="background:${b.bg||'var(--brown-dark)'};">${b.icon||'✝'}</div>
+      <div class="berita-body">
+        <div class="berita-tag">${b.kategori}</div>
+        <div class="berita-title">${b.judul}</div>
+        <div class="berita-excerpt">${b.excerpt}</div>
+        <div class="berita-date">${b.tanggal?formatTanggal(b.tanggal):''}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderAdminBeritaList(){
+  const el=document.getElementById('admin-berita-list');
+  if(beritaCustom.length===0){el.innerHTML='<div class="empty-state">Belum ada berita yang ditambahkan.</div>';return;}
+  el.innerHTML=beritaCustom.map(b=>`
+    <div class="admin-list-item">
+      <div>
+        <div class="admin-item-title">${b.judul}</div>
+        <div class="admin-item-meta">${b.kategori} &mdash; ${b.tanggal?formatTanggal(b.tanggal):''}</div>
+      </div>
+      <div class="admin-item-actions">
+        <button class="btn-del" onclick="deleteBerita(${b.id})">Hapus</button>
+      </div>
+    </div>`).join('');
+}
+
+function deleteBerita(id){
+  if(!confirm('Yakin hapus berita ini?'))return;
+  beritaCustom=beritaCustom.filter(b=>b.id!==id);
+  renderBerita();renderAdminBeritaList();
+}
+
+function saveJadwal(){
+  const hari=document.getElementById('j-hari').value;
+  const waktu=document.getElementById('j-waktu').value.trim();
+  const nama=document.getElementById('j-nama').value.trim();
+  const desc=document.getElementById('j-desc').value.trim();
+  const lokasi=document.getElementById('j-lokasi').value.trim();
+  if(!waktu||!nama){alert('Pukul dan nama ibadah wajib diisi.');return;}
+  const el=document.getElementById('jadwal-list');
+  el.insertAdjacentHTML('beforeend',`
+    <div class="jadwal-card">
+      <div class="jadwal-day"><div class="day-name">${hari}</div><div class="day-time">${waktu}</div><div class="day-ampm">WIB</div></div>
+      <div class="jadwal-info"><div class="jadwal-name">${nama}</div><div class="jadwal-desc">${desc}</div>${lokasi?`<span class="jadwal-badge">${lokasi}</span>`:''}</div>
+    </div>`);
+  ['j-waktu','j-nama','j-desc','j-lokasi'].forEach(id=>document.getElementById(id).value='');
+  showToast('toast-j');
+}
+
+function saveProfil(){
+  const nama=document.getElementById('p-nama').value.trim();
+  const desc=document.getElementById('p-desc').value.trim();
+  const visi=document.getElementById('p-visi').value.trim();
+  const misi=document.getElementById('p-misi').value.trim();
+  if(nama){
+    document.getElementById('footer-name').textContent=nama;
+    document.querySelector('.nav-brand').textContent='✝ '+nama;
+  }
+  if(desc) document.getElementById('profil-konten').textContent=desc;
+  if(visi||misi) document.getElementById('profil-visi-misi').innerHTML=`<strong>Visi:</strong> ${visi}<br><strong>Misi:</strong> ${misi}`;
+  showToast('toast-p');
+}
+
+function showToast(id){
+  const el=document.getElementById(id);
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),3000);
+}
+
+function switchAdminTab(key){
+  document.querySelectorAll('.admin-tab').forEach((t,i)=>{
+    const keys=['r','b','j','p'];
+    t.classList.toggle('active',keys[i]===key);
+  });
+  document.querySelectorAll('.admin-content').forEach(c=>c.classList.remove('active'));
+  document.getElementById('admin-'+key).classList.add('active');
+}
+
+function showSection(id) {
+  if(id==='admin' && !isAdmin) return;
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  const map={beranda:0,profil:1,jadwal:2,berita:3,galeri:4,renungan:5,kontak:6};
+  document.querySelectorAll('#nav-links button').forEach((b,i)=>{
+    b.classList.toggle('active', map[id]===i);
+  });
+  if(id!=='login-modal') prevSection=id;
+}
+
+function showLoginModal(){
+  prevSection=document.querySelector('.section.active')?.id?.replace('sec-','')||'beranda';
+  document.getElementById('login-error').style.display='none';
+  document.getElementById('login-user').value='';
+  document.getElementById('login-pass').value='';
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-login-modal').classList.add('active');
+  document.querySelectorAll('#nav-links button').forEach(b=>b.classList.remove('active'));
+  setTimeout(()=>document.getElementById('login-user').focus(),100);
+}
+
+function cancelLogin(){
+  showSection(prevSection||'beranda');
+}
+
+function doLogin(){
+  const u=document.getElementById('login-user').value.trim();
+  const p=document.getElementById('login-pass').value;
+  if(u==='admin'&&p==='admin123'){
+    isAdmin=true;
+    document.getElementById('nav-right').innerHTML=`
+      <span class="role-badge badge-admin">Admin</span>
+      <button class="btn-logout" onclick="doLogout()">Keluar</button>`;
+    const navLinks=document.getElementById('nav-links');
+    if(!document.getElementById('btn-admin-sec')){
+      const btn=document.createElement('button');
+      btn.id='btn-admin-sec';
+      btn.textContent='Dashboard';
+      btn.onclick=()=>showSection('admin');
+      navLinks.appendChild(btn);
+    }
+    showSection('admin');
+  } else {
+    document.getElementById('login-error').style.display='block';
+  }
+}
+
+function doLogout(){
+  isAdmin=false;
+  document.getElementById('nav-right').innerHTML=`<button class="btn-admin-login" onclick="showLoginModal()">Admin Login</button>`;
+  const adminBtn=document.getElementById('btn-admin-sec');
+  if(adminBtn) adminBtn.remove();
+  showSection('beranda');
+}
+
+renderRenunganPublic();
+renderAdminRenunganList();
+renderBerita();
+renderAdminBeritaList();
+</script>
